@@ -1,0 +1,16 @@
+Team meeting 05-05
+
+
+
+TA meeting notes: talk about ans, Show flowchart, current state, ask about the assignments
+
+
+Tasks for the week:
+
+Jeremy - send notes to TA
+Melissa - message Abel
+Jeremy - flowchart -> endpoints, search by keywords, access control (dummy)
+Melissa - Link issues to milestone, UML, data classes
+Georges - Finish figma, Exam page
+Arnon - Search page
+Peter - Question page

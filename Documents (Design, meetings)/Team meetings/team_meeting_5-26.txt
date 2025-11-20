@@ -1,0 +1,56 @@
+Meeting
+
+Everyone's good
+Enable gitlab pages on our gitlab,
+Final presentation date,
+Our plan for this week,
+Should have a developer manual or is the report enough?,
+
+2 people should approve Peter's merge - Melissa and Georges
+Daily merges
+
+
+Work on testing
+Continue testing models - Peter,
+Test the services (Mock the repositories) - Melissa,
+Test the controllers (Mock the services) - Jeremy,
+Test custom SQL queries (use in-memory DB) - Arnon,
+Selenium testing (also run the in-memory DB) - Arnon,
+
+
+Documentation - Melissa
+User manual - features and how to use the application,
+Readme - how to run the app,
+
+Global Authentication for access control - Jeremy
+Check if user can view the page - if yes then can it read/edit,
+Make a authenticator service,
+Make a not logged in page that everyone uses,
+
+
+Refactoring:
+ALL:
+ 
+Remove unused api endpoints,
+Instead of using @autowired use constructor,
+Javadoc,
+
+QuestionCart - javadoc,
+Drafts - Move logic into a drafts service - Melissa,
+Exam - same as all - Georges,
+Delete examPreviewController - Georges,
+ExamSearch - move logic to service - Arnon,
+Global - should not be using userrepository, use user service - Jeremy,
+Home - remove unused api - Jeremy,
+Question - move logic into service, delete access to repository - Peter,
+QuestionSearch - Move logic into service - Peter,
+
+
+
+Exam page implementation - Georges,
+Question type implementation - Peter,
+Search page new filters - Arnon,
+
+Next week - 
+exam metadata
+Latex + Markdown + Pdf

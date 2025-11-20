@@ -1,0 +1,29 @@
+Team meeting 12-05
+
+Tasks for the week:
+
+Repositories for classes - TODAY Melissa,
+Merge all the pages together (TODAY), make the different sites look similar (Not a priority) - GEORGES,
+
+All the services
+Service class for all pages:
+Drafts + Page - Melissa (END OF WEEK, PRIO FRONTEND)
+Exam - Georges (END OF WEEK)
+ExamSearch - Arnon (Thursday)
+Global (user maybe) + login - Jeremy (TODAY)
+Home - Jeremy (End of week, prio others)
+Question - Peter - (Thursday)
+QuestionSearch - Arnon (Thursday)
+
+Figure out markdown - Peter (Not a prio, but this week),
+Searching (questions) exams by questions (brute force for now, in future make bag of words) - Arnon (search pages),
+Exam in progress to go back, add question to exam on question search - Jeremy (THUSRDAY),
+Version control - Peter (question related) (end of week),
+
+Extras:
+(?) Latex to PDF + download
+(?) Images with latex
+
+Question for TA meeting: Do we have to deploy it as part of our project?
+
+GOAL: A WORKING PRODUCT BY END OF THE WEEK

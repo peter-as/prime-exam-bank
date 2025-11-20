@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Prime Exam Bank - Home</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+            crossorigin="anonymous"></script>
+
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container-fluid pt-4 px-5">
+    <div class="row">
+        <div class="col-md-4">
+            <div class="mb-4">
+                <span class="fw-semibold">Courses</span>
+                <ul class="list-group">
+                    <th:block th:each="coursePermission : ${user?.coursePermissions}">
+                        <li th:replace="~{fragments/questionExamCard :: card(item=${coursePermission})}"></li>
+                    </th:block>
+                </ul>
+
+            </div>
+
+            <div class="mb-4">
+                <span class="fw-semibold border-bottom pb-1 d-inline-block mb-2">My Exams</span>
+                <ul class="list-group">
+                    <th:block th:each="exam : ${user?.exams}">
+                        <li th:replace="~{fragments/questionExamCard :: card(item=${exam})}"></li>
+                    </th:block>
+                </ul>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <span class="fw-semibold border-bottom pb-1 d-inline-block mb-2">Recent Edits</span>
+            <div style="max-height: 320px; overflow-y: auto;" class="mb-4">
+            <ul class="list-group mb-4" th:if="${not #lists.isEmpty(recentEdits)}">
+                <th:block th:each="item : ${recentEdits}">
+                    <li th:replace="~{fragments/questionExamCard :: card(item=${item})}"></li>
+                </th:block>
+            </ul>
+            </div>
+
+            <span class="fw-semibold border-bottom pb-1 d-inline-block mb-2">Favourites</span>
+            <div style="max-height: 320px; overflow-y: auto;" class="mb-4">
+            <ul class="list-group" th:if="${not #lists.isEmpty(favouriteQuestions) or not #lists.isEmpty(favouriteExams)}">
+                <th:block th:each="item : ${favouriteQuestions}">
+                    <li th:replace="~{fragments/questionExamCard :: card(item=${item})}"></li>
+                </th:block>
+                <th:block th:each="item : ${favouriteExams}">
+                    <li th:replace="~{fragments/questionExamCard :: card(item=${item})}"></li>
+                </th:block>
+            </ul>
+            </div>
+            <p th:if="${#lists.isEmpty(favouriteQuestions) and #lists.isEmpty(favouriteExams)}" class="text-muted">No favourites yet.</p>
+        </div>
+    </div>
+</div>
+
+<div id="cart-container" th:insert="~{fragments/questionCart :: questionCart}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+
+<script>
+    function getContrast(colour) {
+        let r, g, b;
+        if (colour.startsWith("#")) {
+            const hex = colour.replace("#", "");
+            r = parseInt(hex.substring(0, 2), 16);
+            g = parseInt(hex.substring(2, 4), 16);
+            b = parseInt(hex.substring(4, 6), 16);
+        } else {
+            [r, g, b] = colour.match(/\d+/g).map(Number);
+        }
+        const brightness = ((r * 299) + (g * 587) + (b * 114)) / 1000;
+        return brightness >= 128;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const tags = document.getElementsByClassName('prime_tags-div');
+        for (const tag of tags) {
+            tag.classList.remove('text-dark', 'text-light');
+
+            if (getContrast(tag.style.backgroundColor)) {
+                tag.classList.add('text-dark');
+            } else {
+                tag.classList.add('text-light');
+            }
+        }
+    });
+</script>
+
+</html>

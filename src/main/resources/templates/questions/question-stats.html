@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Prime Exam Bank - Questions</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+            crossorigin="anonymous"></script>
+
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <!--bootstrap5-tags-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap5-tags@1.7.13/tags-pure.min.css">
+
+    <!--Local-->
+    <script defer src="/js/modules/global.js"></script>
+    <link rel="stylesheet" href="/styles/questions/question_stats.css"/>
+    <script type="module" src="/js/questions/question_stats.js"></script>
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container pt-2" id="main">
+
+    <div class="row border border-primary my-4 stats_container" id="main_stats_container">
+        <div class="col-3 me-0 pe-3 border-end justify-content-center flex-column">
+            <div><b>Question ID:</b> <span th:text="${mainQuestion.questionId}">6</span></div>
+            <div><b>Created on:</b> <span th:text="${#temporals.format(mainQuestion.creationDate, 'dd-MM-yyyy')}">04/06/2025</span></div>
+            <div><b>Used in:</b> <span th:if="${mainQuestion.exam != null}" th:text="${mainQuestion.exam.title}">CSE 2000</span> <span th:if="${mainQuestion.exam == null}">Not yet used in an exam!</span></div>
+            <div class="py-3 d-flex justify-content-center"><a th:href="@{'/questions/' + ${mainQuestion.questionId}}"><button type="button" class="btn btn-primary">Go to question</button></a></div>
+        </div>
+        <div class="col-3 mx-0 px-2 border-end stats_values" id="main_stats_values">
+            <div th:if="${mainQuestion.statistics != null}" class="container d-flex flex-column justify-content-center">
+                <div style="width: fit-content;" class="d-inline-block" data-bs-title="The amount of students that have answered this question." data-bs-toggle="tooltip"><b>Sample Size: </b><span th:text="${mainQuestion.statistics.getScores().size()}">5</span></div>
+                <div style="width: fit-content;" class="d-inline-block" data-bs-title="The average amount of points earned by students." data-bs-toggle="tooltip"><b>Average Score:  </b><span th:text="${#numbers.formatDecimal(mainQuestion.statistics.getAveragePoints(), 1, 2)}">4.5</span>/<span th:text="${mainQuestion.statistics.getMax()}">6</span></div>
+                <div style="width: fit-content;" class="d-inline-block" data-bs-title="The correlation between performance on a question versus the exam including this question in the range [-1, 1]." data-bs-toggle="tooltip"><b>Rit: </b><span th:text="${#numbers.formatDecimal(mainQuestion.statistics.rit, 1, 2)}">0.6</span></div>
+                <div style="width: fit-content;" data-bs-title="The correlation between performance on a question versus the exam excluding this question in the range [-1, 1]." data-bs-toggle="tooltip"><b>Rir: </b><span th:text="${#numbers.formatDecimal(mainQuestion.statistics.rir, 1, 2)}">0.6</span></div>
+            </div>
+            <div th:if="${mainQuestion.statistics == null}" class="text-center">
+                <p>No statistics available for this question yet.</p>
+            </div>
+        </div>
+        <div class="col d-flex justify-content-center">
+            <canvas th:if="${mainQuestion.statistics != null}" class="stats_chart" id="main_stats_chart"
+                    th:attr="data-points=${mainQuestion.statistics.getPointsArrayString()}"></canvas>
+        </div>
+    </div>
+
+    <div class="row border border-secondary my-2 stats_container" th:each="question : ${relatedQuestions}">
+        <div class="col-3 me-0 pe-3 border-end">
+            <div><b>Question ID:</b> <span th:text="${question.questionId}">6</span></div>
+            <div><b>Created on:</b> <span th:text="${#temporals.format(question.creationDate, 'dd-MM-yyyy')}">04/06/2025</span></div>
+            <div><b>Used in:</b> <span th:if="${question.exam != null}" th:text="${question.exam.title}">CSE 2000</span><span th:if="${question.exam == null}">Not yet used in an exam!</span> </div>
+            <div class="py-3 d-flex justify-content-center"><a th:href="@{'/questions/' + ${question.questionId}}"><button type="button" class="btn btn-primary">Go to question</button></a></div>
+        </div>
+        <div class="col-3 mx-0 px-2 border-end stats_values">
+            <div th:if="${question.statistics != null}" class="container d-flex flex-column justify-content-center">
+                <div style="width: fit-content;" data-bs-title="The amount of students that have answered this question." data-bs-toggle="tooltip"><b>Sample Size: </b><span th:text="${question.statistics.getScores().size()}">5</span></div>
+                <div style="width: fit-content;" data-bs-title="The average amount of points earned by students." data-bs-toggle="tooltip"><b>P-value: </b><span th:text="${#numbers.formatDecimal(question.statistics.getAveragePoints(), 1, 2)}">4.5</span>/<span th:text="${question.statistics.getMax()}">6</span></div>
+                <div style="width: fit-content;" data-bs-title="The correlation between performance on a question versus the exam including this question in the range [-1, 1]." data-bs-toggle="tooltip"><b>Rit: </b><span th:text="${#numbers.formatDecimal(question.statistics.rit, 1, 2)}">0.6</span></div>
+                <div style="width: fit-content;" data-bs-title="The correlation between performance on a question versus the exam excluding this question in the range [-1, 1]." data-bs-toggle="tooltip"><b>Rir: </b><span th:text="${#numbers.formatDecimal(question.statistics.rir, 1, 2)}">0.6</span></div>
+            </div>
+            <div th:if="${question.statistics == null}" class="text-center">
+                <p>No statistics available for this question yet.</p>
+            </div>
+        </div>
+        <div class="col d-flex justify-content-center">
+            <canvas th:if="${question.statistics != null}" class="stats_chart"
+                    th:attr="data-points=${question.statistics.getPointsArrayString()}"></canvas>
+        </div>
+    </div>
+</div>
+
+<div id="cart-container" th:insert="~{fragments/questionCart :: questionCart}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

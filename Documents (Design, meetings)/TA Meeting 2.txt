@@ -1,0 +1,26 @@
+TA Meeting 2
+
+Update (what we've worked on):
+- web design --> show pictures? 
+- choosing frontend framework
+- project plan
+
+News?
+
+Questions: 
+- How to dynamically update a component in Thymeleaf
+	- use JavaScript yourself OR have something return a component..
+- How to write down requirements
+	- use concrete sentences
+
+- do we have to write code of conduct (it's not an assignment on brightspace)?
+
+gitlab:
+1 repo
+1 approval
+pipeline: run the tests --> can make it yourself
+branch protection on main
+no squash commits
+
+send list to TA for GitLab config
+message coach!!

@@ -1,0 +1,83 @@
+.slider-wrapper {
+    position: relative;
+    max-width: 48rem;
+    margin: 0 auto;
+}
+.slider {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    /*box-shadow: 0 1.5rem 3rem -0.75rem hsla(0, 0%, 0%, 0.25);*/
+    /*border-radius: 0.5rem;*/
+    -ms-overflow-style: none; /* Hide scrollbar IE and Edge */
+    scrollbar-width: none; /* Hide scrollbar Firefox */
+}
+
+/* Hide scrollbar for Chrome, Safari and Opera */
+.slider::-webkit-scrollbar {
+    display: none;
+}
+
+.slider-div  {
+    flex: 1 0 100%;
+    scroll-snap-align: start;
+    object-fit: cover;
+}
+
+.slider-nav {
+    display: flex;
+    /*column-gap: 1rem;*/
+    /*position: absolute;*/
+    /*bottom: 1.25rem;*/
+    /*left: 50%;*/
+    /*transform: translateX(-50%);*/
+    /*z-index: 1;*/
+}
+
+.slider-nav a {
+    color: cadetblue;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1rem;
+    padding: 0.25rem 0.5rem;
+    border: 1px solid white;
+    border-radius: 0.25rem;
+    background-color: transparent;
+    opacity: 0.9;
+    cursor: pointer;
+    transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+.slider-nav a:hover {
+    opacity: 1;
+    text-decoration: underline;
+
+}
+
+.slider-nav a:active {
+    background-color: rgba(255, 255, 255, 0.1);
+    text-decoration: underline;
+    opacity: 1;
+}
+
+.slider-nav a.active {
+    text-decoration: underline;
+}
+
+/*Upload Statistics Element*/
+.custom-file-button input[type=file] {
+    margin-left: -2px !important;
+}
+
+.custom-file-button input[type=file]::-webkit-file-upload-button {
+    display: none;
+}
+
+.custom-file-button input[type=file]::file-selector-button {
+    display: none;
+}
+
+.tooltip-inner {
+    max-width: 400px !important;
+}

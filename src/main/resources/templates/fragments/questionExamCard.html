@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<li th:fragment="card(item)" class="list-group-item">
+    <!-- If exam -->
+    <a class="d-block w-100 text-reset link-underline link-underline-opacity-0"
+       th:if="${item instanceof T(nl.tudelft.ewi.group19a.primeexambank.models.Exam)}"
+       th:href="@{'/exams/' + ${item.examId}}">
+        <div class="container position-relative" style="padding-left: 90px;">
+            <div class="position-absolute top-50 start-0 translate-middle-y" style="width: 80px; left: 0.5rem;">
+                <span class="badge bg-primary w-100 text-center">Exam</span>
+            </div>
+
+            <div class="row justify-content-between">
+                <div class="col-9 text-truncate d-block">
+                    <span class="item-title" th:text="${item.title}">Title</span>
+                </div>
+                <div class="col text-end text-truncate d-block" th:text="${item.owner.name}">Owner</div>
+            </div>
+            <div class="row justify-content-between mt-1">
+                <div class="col-8">
+                    <span class="badge rounded-pill prime_tags-div"
+                          th:each="tag : ${item.tags}" th:if="${tag != null}"
+                          th:style="'background-color: #' + ${tag.colour} + '!important;'"
+                          th:text="${tag.name}">Tag</span>
+                </div>
+                <div class="col text-end text-truncate d-block"
+                     th:text="${#temporals.format(item.editDate, 'dd-MM-yyyy')}">Date</div>
+            </div>
+        </div>
+    </a>
+
+    <!-- If question -->
+    <a class="d-block w-100 text-reset link-underline link-underline-opacity-0"
+       th:if="${item instanceof T(nl.tudelft.ewi.group19a.primeexambank.models.Question)}"
+       th:href="@{'/questions/' + ${item.questionId}}">
+        <div class="container position-relative" style="padding-left: 90px;">
+            <div class="position-absolute top-50 start-0 translate-middle-y" style="width: 80px; left: 0.5rem;">
+                <span class="badge bg-secondary w-100 text-center">Question</span>
+            </div>
+
+            <div class="row justify-content-between">
+                <div class="col-9 text-truncate d-block">
+                    <span class="item-title" th:text="${#strings.abbreviate(item.descriptionEN, 120)}">Question desc</span>
+                </div>
+                <div class="col text-end text-truncate d-block" th:text="${item.owner.name}">Owner</div>
+            </div>
+            <div class="row justify-content-between mt-1">
+                <div class="col-8">
+                    <span class="badge rounded-pill prime_tags-div"
+                          th:each="tag : ${item.tags}" th:if="${tag != null}"
+                          th:style="'background-color: #' + ${tag.colour} + '!important;'"
+                          th:text="${tag.name}">Tag</span>
+                </div>
+                <div class="col text-end text-truncate d-block"
+                     th:text="${#temporals.format(item.editDate, 'dd-MM-yyyy')}">Date</div>
+            </div>
+        </div>
+    </a>
+
+    <!-- If course -->
+    <a class="d-block w-100 text-reset link-underline link-underline-opacity-0"
+       th:if="${item instanceof T(nl.tudelft.ewi.group19a.primeexambank.models.UserCoursePermission)}"
+       th:href="@{/exams(tags=${coursePermission.course.courseId})}">
+        <div class="container position-relative" style="padding-left: 90px;">
+            <div class="position-absolute top-50 start-0 translate-middle-y" style="width: 80px; left: 0.5rem;">
+                <span class="badge bg-info w-100 text-center">Course</span>
+            </div>
+
+            <div class="row justify-content-between">
+                <div class="col-12 px-2 text-truncate d-block">
+                    <span class="item-title" th:text="${item.course.courseId} + '  |  ' + ${item.permission}"}>Course ID</span>
+                </div>
+            </div>
+        </div>
+    </a>
+
+</li>
+</html>

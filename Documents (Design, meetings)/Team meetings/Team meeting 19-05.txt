@@ -1,0 +1,75 @@
+General discussion topics:
+
+Upload notes to GitLab
+Add more comments on merge requests
+Recent edits (global/user based)
+Favorite exams/questions - Could be but still pretty important
+Can an exam have multiple courses - to ask
+Authenticator service
+
+Priority list before the midterm:
+
+Add question to exam from list
+Add to list using a button,
+Add to exam from list,
+Add button on question page to support the list
+
+Tasks, each person works on their respective page. Ordered by the priority:
+
+Exam page:
+Delete,
+Move up and down,
++-,
+
+Drafts page:
+Redirect on new exam/new question,
+Only show user's exams,
+Search,
+
+Question/Exam search:
+Filter for owner
+Endpoint for tags
+Colors for Rir/Difficulty
+Search through questions inside exam
+
+
+
+Question preview/edit:
+Fix delete,
+Fix character limit on description,
+Fix scroll on preview,
+Implement types,
+Add tags,
+Stats,
+
+
+Report assignment:
+Problem analysis - Melissa
+Research Requirements - Jeremy
+Development methodology - Georges
+Product design - Arnon
+Ethical implications - Peter
+
+DEADLINE WEDNESDAY 10PM TO PUSH ANY CODE
+
+
+
+Presentation
+FIGURE OUT THE ROOM - MELISA 
+
+Setup database for presentation - Arnon,
+
+Overview of the problem - Melisa,
+Go through mockups from whiteboard - Jeremy,
+User flow chart - Jeremy,
+
+DEMO - everyone goes over their own page,
+
+QNA,
+
+
+
+FUTURE
+latex -> pdf -> preview
+Testing
+Access Control

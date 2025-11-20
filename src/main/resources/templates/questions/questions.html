@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Prime Exam Bank - Questions</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+            crossorigin="anonymous"></script>
+
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <!--bootstrap5-tags-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap5-tags@1.7.13/tags-pure.min.css">
+
+    <!--Local-->
+    <script defer src="/js/modules/global.js"></script>
+    <link rel="stylesheet" href="/styles/common/search.css"/>
+    <link rel="stylesheet" href="/styles/questions/questions.css"/>
+    <script type="module" src="/js/questions/questions.js"></script>
+
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container pt-5" id="prime_main-container">
+    <div class="row align-items-center">
+        <!-- New Question Button -->
+        <div class="col-2 d-flex justify-content-center">
+            <div class="container">
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <form action="/drafts/create-question" method="post">
+                            <button id="new-question-btn" type="submit" class="btn btn-primary w-100">+ New Question</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-10">
+            <div class="container">
+                <div class="search-box d-flex">
+                    <label for="prime_search-bar"></label><input name="search" id="prime_search-bar" type="text" class="search-input form-control" placeholder="Search questions...">
+                    <button id="prime_search-button" class="btn btn-primary px-4">Search</button>
+                </div>
+
+                <!-- Tags Bar -->
+                <div class="py-2" id="prime_tags-bar-container">
+                    <select class="form-select" id="prime_tags-bar" multiple>
+                        <option th:each="tag : ${tags}" th:value="${tag.name}" th:text="${tag.name}" th:attr="data-colour=${tag.colour}"></option>
+                    </select>
+                    <div class="invalid-feedback">Please select a valid tag.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <!-- Filters -->
+            <div class="container">
+                <!-- Date -->
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="Filter by the creation date of the question." data-bs-toggle="tooltip">Date</span>
+                        <label class="form-label">
+                            <input id="prime_filter-date-lower" type="date" class="search-input form-control" placeholder="Lower Range">
+                        </label>
+                        <label class="form-label">
+                            <input id="prime_filter-date-upper" type="date" class="search-input form-control" placeholder="Upper Range">
+                        </label>
+                    </div>
+                </div>
+                <!-- Owner -->
+                <hr />
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="Filter by the owner of the question." data-bs-toggle="tooltip">Owner</span>
+                        <select id="prime_owner-filter" class="form-select" aria-label="Default select example">
+                            <option></option>
+                            <option th:each="owner : ${owners}" th:value="${owner.name}" th:text="${owner.name}"></option>
+                        </select>
+                    </div>
+                </div>
+                <!-- Statistics Only -->
+                <hr />
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="If this is checked, only show questions that have statistics. Otherwise show all questions." data-bs-toggle="tooltip">Has Statistics</span>
+                        <label class="form-check">
+                            <input type="checkbox" class="form-check-input" id="prime_filter-statistics-only">
+                        </label>
+                    </div>
+                </div>
+                <!-- Rir -->
+                <hr />
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="The correlation between performance on a question versus the exam in the range [-1, 1]." data-bs-toggle="tooltip">Rir-value</span>
+                        <label class="form-label">
+                            <input id="prime_filter-rir-lower" type="number" class="search-input form-control" placeholder="-1.00" step="0.01" min="-1.00" max="1.00">
+                        </label>
+                        <label class="form-label">
+                            <input id="prime_filter-rir-upper" type="number" class="search-input form-control" placeholder="1.00" step="0.01" min="-1.00" max="1.00">
+                        </label>
+                    </div>
+                </div>
+                <!-- P-value -->
+                <hr />
+                <div class="row">
+                    <div class="vstack gap-2 mb-2">
+                        <span class="fw-bold pb-2" data-bs-title="The average amount of points earned by students, normalized to the range [0, 1]." data-bs-toggle="tooltip">P-value</span>
+                        <label class="form-label">
+                            <input id="prime_filter-diff-lower" type="number" class="search-input form-control" placeholder="0.00" step="0.01" min="0.00" max="1.00">
+                        </label>
+                        <label class="form-label">
+                            <input id="prime_filter-diff-upper" type="number" class="search-input form-control" placeholder="1.00" step="0.01" min="0.00" max="1.00">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-10">
+            <div class="container">
+                <!-- Question List -->
+                <ul class="list-group center pt-2" id="prime_list" th:if="${not #lists.isEmpty(questions)}">
+                    <li class="list-group-item" th:each="question : ${questions}">
+                        <a class="d-block w-100 text-reset link-underline link-underline-opacity-0" th:href="@{'/questions/' + ${question.questionId}}">
+                            <div class="container">
+                                <div class="row justify-content-between">
+                                    <div class="col-9 px-2 text-truncate d-block" th:text="${question.descriptionEN}">
+                                        Here is a preview of question contents that will be cut off after reaching a certain character limit, which looks like this aaaa
+                                    </div>
+                                    <div class="col text-end text-truncate d-block" th:text="${question.owner.name}">
+                                        Firstname Lastname
+                                    </div>
+                                </div>
+                                <div class="row justify-content-between">
+                                    <!--Tags-->
+                                    <div class="col-8">
+                                        <span class="badge rounded-pill text-bg-secondary prime_tags-div" th:each="tag : ${question.tags}" th:if="${tag != null}" th:style="'background-color: #' + ${tag.colour} + '!important;'" th:text="${tag.name}">Tag1</span>
+                                    </div>
+                                    <!--Rir-->
+                                    <div class="col-md-auto" th:if="${question.statistics != null}" th:attr="data-rir=${#numbers.formatDecimal(question.statistics.rir, 1, 2)},data-bs-title='This question has a Rir-value of '+${#numbers.formatDecimal(question.statistics.rir, 1, 2)}+'.'" data-bs-toggle="tooltip">
+                                        <span>Rir:</span>
+                                        <div class="mw-100 mh-100 d-inline-block prime_question-rir" th:attr="data-rir=${#numbers.formatDecimal(question.statistics.rir, 1, 2)}" style="position: relative; top: 4px; width: 20px; height: 20px; background-color: rgb(0,255,0);"></div>
+                                    </div>
+                                    <!--Difficulty-->
+                                    <div class="col-md-auto"  th:if="${question.statistics != null}" th:attr="data-pointsFraction=${question.statistics.getPointsFraction()},data-bs-title='On average, students got ' + ${#numbers.formatDecimal(question.statistics.getAveragePoints(), 1, 2)} + '/' +${question.statistics.getMax()}+' points, which is '+${#numbers.formatDecimal(question.statistics.getPointsFraction(), 1, 2)}+' normalized.'" data-bs-toggle="tooltip">
+                                        <span th:if="${question.statistics != null}">P-value:</span>
+                                        <div class="mw-100 mh-100 d-inline-block prime_question-difficulty" th:attr="data-pointsFraction=${question.statistics.getPointsFraction()}" style="position: relative; top: 4px; width: 20px; height: 20px; background-color: rgb(255,0,0);"></div>
+                                    </div>
+                                    <!--Date-->
+                                    <div class="col text-end text-truncate d-block" th:text="${#temporals.format(question.creationDate, 'dd-MM-yyyy')}">
+                                        07/05/2025
+                                    </div>
+                                </div>
+
+                            </div>
+                        </a>
+                        <button
+                                th:if="${questionCart != null}"
+                                class="add-to-cart-btn p-0 border-0 bg-transparent position-absolute translate-middle start-100 top-50 ms-5"
+                                th:id="'add-to-cart-' + ${question.questionId}"
+                                th:attr="data-question-id=${question.questionId}">
+                            <i class="fa-solid fa-square-plus fa-2xl text-danger"></i>
+                        </button>
+                    </li>
+                </ul>
+                <p class="text-center" id="prime_no-questions"  th:if="${#lists.isEmpty(questions)}">No questions found.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="cart-container" th:insert="~{fragments/questionCart :: questionCart}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

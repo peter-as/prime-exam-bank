@@ -1,0 +1,18 @@
+Structure 3 stages,
+Notes will be taken throughout the 3 stages, and might be appended after the meeting.
+
+Check in
+What everyone did last week (individually)
+What everyone struggled with,
+Take notes of tasks that were meant to be done but weren’t done,
+,
+,
+Big Picture look
+Quick demo of the state of the platform
+Based off of what was said and shown take a big look at the project and decide big picture what we’re going to do,
+,
+,
+Tasks
+Create specifically tasks
+Assign task,
+(Post Meeting: Create issue per task)

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Prime Exam Bank - Admin</title>
+    <meta charset="UTF-8"/>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+
+    <link rel="stylesheet" href="styles/admin.css"/>
+
+    <script src="/js/admin/admin.js" defer></script>
+
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">User Management</h2>
+
+    <!-- Add New User -->
+    <form id="addUserForm" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="email" name="email" class="form-control" placeholder="Email" required />
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="name" class="form-control" placeholder="Name" required />
+        </div>
+        <div class="col-md-2">
+            <select name="isAdmin" class="form-select">
+                <option value="false" selected>Regular User</option>
+                <option value="true">Admin</option>
+            </select>
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">
+                <i class="fas fa-user-plus"></i> Add User
+            </button>
+        </div>
+    </form>
+
+    <!-- Existing Users Table -->
+    <div style="max-height: 400px; overflow-y: auto;">
+        <table class="table table-striped">
+            <thead>
+            <tr>
+                <th>Email</th>
+                <th>Name</th>
+                <th>Admin</th>
+                <th>Courses</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <th:block th:each="otherUser, iterStat : ${allUsers}">
+                <tr>
+                    <td th:text="${otherUser.email}">user@example.com</td>
+                    <td>
+                        <input type="text" name="name" class="form-control" th:value="${otherUser.name}" required />
+                    </td>
+                    <td>
+                        <select name="admin" class="form-select">
+                            <option value="true" th:selected="${otherUser.admin}">Yes</option>
+                            <option value="false" th:selected="${!otherUser.admin}">No</option>
+                        </select>
+                    </td>
+                    <td>
+                        <div class="dropdown">
+                            <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                Courses
+                            </button>
+                            <ul class="dropdown-menu" style="min-width: 180px; margin-left: 0; left: 100%;">
+                                <li th:each="perm : ${otherUser.coursePermissions}">
+                                    <a class="dropdown-item" href="#" th:text="${perm.course.courseId} + ' (' + ${perm.permission} + ')'"></a>
+                                </li>
+                                <li th:if="${#lists.isEmpty(otherUser.coursePermissions)}">
+                                    <span class="dropdown-item text-muted fst-italic">No courses assigned</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-sm btn-primary btn-save">
+                            <i class="fas fa-save"></i> Save
+                        </button>
+
+                        <button type="button" class="btn btn-sm btn-danger btn-delete"
+                                th:if="${otherUser.email != user.email}">
+                            <i class="fas fa-trash-alt"></i> Delete
+                        </button>
+
+                        <span data-bs-toggle="tooltip" data-bs-placement="top" title="You cannot delete yourself"
+                              style="display: inline-block; cursor: not-allowed;" th:if="${otherUser.email == user.email}">
+                          <button class="btn btn-sm btn-secondary" disabled>
+                            <i class="fas fa-ban"></i> Delete
+                          </button>
+                        </span>
+                                    </td>
+                                </tr>
+
+                <!-- Collapsible Course List -->
+                <tr class="collapse" th:attr="id='userCourses-' + ${iterStat.index}">
+                    <td colspan="5">
+                        <table class="table table-bordered table-sm mb-0">
+                            <thead>
+                            <tr>
+                                <th>Course ID</th>
+                                <th>Permission</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="perm : ${otherUser.coursePermissions}">
+                                <td th:text="${perm.course.courseId}">Course ID</td>
+                                <td th:text="${perm.permission}">Permission</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </th:block>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Add New Course -->
+    <h2 class="mb-4">Add New Course</h2>
+    <form id="addCourseForm" class="row g-3 mb-5">
+        <div class="col-md-4">
+            <input type="text" name="courseId" class="form-control" placeholder="Course ID" maxlength="20" required />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-success w-100">
+                <i class="fas fa-plus"></i> Add Course
+            </button>
+        </div>
+    </form>
+
+    <h2 class="mb-4">Course Permissions Management</h2>
+
+    <!-- Course List -->
+    <div style="max-height: 400px; overflow-y: auto;">
+        <div class="accordion" id="courseAccordion">
+            <div class="accordion-item" th:each="course : ${courses}">
+                <h2 class="accordion-header" th:attr="id='heading-' + ${course.courseId}">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            th:attr="data-bs-target='#collapse-' + ${course.courseId}" aria-expanded="false"
+                            th:attrappend="aria-controls='collapse-' + ${course.courseId}">
+                        <span th:text="${course.courseId}">Course Name</span>
+                    </button>
+                </h2>
+                <div th:attr="id='collapse-' + ${course.courseId}" class="accordion-collapse collapse"
+                     th:attrappend="aria-labelledby='heading-' + ${course.courseId}" data-bs-parent="#courseAccordion">
+                    <div class="accordion-body">
+                        <!-- User Permissions Table -->
+                        <table class="table table-striped">
+                            <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Permission</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="userPermission : ${course.userPermissions}" th:with="userP=${userPermission.user}">
+                                <td th:text="${userP.email}">john@example.com</td>
+                                <td th:text="${userP.name}">John Doe</td>
+                                <td>
+                                    <select class="form-select" th:name="permission"
+                                            th:attr="data-course-id=${course.courseId}, data-user-id=${userP.email}">
+                                        <option th:each="perm : ${permissions}"
+                                                th:value="${perm}"
+                                                th:text="${#strings.capitalize(perm.toString().toLowerCase())}"
+                                                th:selected="${userPermission.permission == perm}">
+                                        </option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-primary update-permission-btn"
+                                            th:attr="data-course-id=${course.courseId}, data-user-id=${userP.email}">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                    <button type="button" class="btn btn-sm btn-danger remove-user-btn"
+                                            th:attr="data-course-id=${course.courseId}, data-user-id=${userP.email}">
+                                        <i class="fas fa-trash-alt"></i> Remove
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Add New User to Course -->
+                        <div class="row g-2 mt-4 add-permission-form">
+                            <input type="hidden" class="course-id" th:value="${course.courseId}" />
+                            <div class="col-md-4">
+                                <input type="email" class="form-control user-email" placeholder="User Email" required />
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select permission-select">
+                                    <option th:each="perm : ${permissions}"
+                                            th:value="${perm}"
+                                            th:text="${#strings.capitalize(perm.toString().toLowerCase())}">
+                                    </option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button type="button" class="btn btn-primary add-to-course-btn">
+                                    <i class="fas fa-plus"></i> Add User
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="cart-container" th:insert="~{fragments/questionCart :: questionCart}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+</body>
+</html>

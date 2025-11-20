@@ -1,0 +1,51 @@
+Client Meeting 2: 30-04
+
+Update: 
+- Web design -> show mockups
+	- additions: 
+	    - favourite/star exams --> exams that you create are automatically starred
+	    - shopping cart system of adding questions to exams
+	    - exam preview page: checkbox to indicate if it's for Zesje, ANS, or other. Support bilingual exams/questions (both English AND Dutch)
+	    - question search page & exam edit page: colour code to indicate question's quality (possible to filter through them as well), have icon to indicate type of question
+
+	- fixes: 
+	    - user should not be able to edit/delete other people's work 
+	    - images on exams is a must have --> make question edit page more flexible --> between 'description' and 'answer' have a button for customization? images linked to questions?
+	    - instead of 'archived' exams, call them 'taken'?
+
+- Go over requirements we've come up with --> send link to Beryl to look through 
+
+Questions:
+- As feature, see edit history of exam? 
+    -> If there's time for it, could be added --> undo button
+- Possible to create question that's not part of an exam yet? 
+    -> YES
+- Either no question, or completely finish question when editing? 
+    -> NO, should be able to save a draft of a question -> sandbox course that contains their 'finished' questions but want to hide it, once added to an exam, shown to other lecturers from that course (public/private repos) --> in future; show to specific lecturer of their choice?
+    -> download preview of question to show to other lecturers
+- Can you edit archived exams? 
+    -> if you're editing an old exam, show pop up to ask for confirmation
+- Create models on Figma?
+    -> Anything's fine, paper's also possible
+
+- what can you expect from the version control?  
+    - see statistics of question versions combined, but don't aggregate --> make family of questions (being able to see original question) --> use average? 
+
+- Next week possible to move meeting to Thursday/Friday?
+    - Contact Abel de Bruijn 	
+
+
+Meet with Arash on Monday 9:30 online (send link to Beryl?)
+
+Add Beryl & Abel to GitLab --> ask TA to add: berylvangelder
+
+Create teams channel with lecturers?
+
+Set up meeting with lecturer for ANS: contact Tom van Woudenberg 
+    - how to export exercises into QTI file? and import?
+    - what's the question banks' purpose? 
+
+Make it more similar to Zesje --> less clunky of manually creating questions like in ANS
+
+Importing exams is a must have!
+

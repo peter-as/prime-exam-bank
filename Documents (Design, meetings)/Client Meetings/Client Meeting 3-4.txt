@@ -1,0 +1,35 @@
+Since these meetings were quite short, we decided to add both into one file.
+
+Client Meeting 3: 08-05
+
+- Ans:
+    -> Should not be illegal as they are not intending on commercializing the software
+    -> Prime Exam Bank serves a different purpose than Ans
+
+- Access Control:
+    -> SURF is not within the scope of the project, will be handled after
+    -> Read/Write access might also be complicated, we will implement it if we have time
+
+- Should the user be able to edit a question without creating a new one?
+    -> 2 different buttons
+        -> Edit => Current Question Change
+        -> Duplicate => Create new identical question for new exam
+
+    -> Should edit be renamed?
+
+- Meeting next week:
+    -> Room LB1.1
+    -> Showcase a quick demo
+
+Client Meeting 4: 15-05
+
+look into:
+- should exam contain tags?
+
+Could have:
+- create subtags of tags
+
+project report:
+- word of caution for report: in project plan was said to focus on MVC pattern-like progress (backend - frontend),
+but in reality did more vertically (one person does this part of frontend and backend, etc.)
+    --> change it for final report, explain our decisions well

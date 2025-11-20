@@ -1,0 +1,95 @@
+Client Meeting 1: 23-04
+
+1. Meeting Times
+- Tuesday Meetings with TAs (after lectures, tbd after Friday)
+- Prime Meeting On Wednesday 14:00
+- Team Meeting Monday 14:00
+
+2. Overall Plan
+First 2 Weeks: Product Plan
+Meet Stakeholders (Friday morning):
+- Arash Asadi: We set up a meeting
+- Otto
+- Tom van Woudenberg (might meet with him)
+
+MoSCoW: refer to Beryl
+
+3. Room
+- Reserved Room
+- Pick up the key from the service desk
+- See the room.docx Folder on OneDrive
+
+4. Requirements
+
+Exam Confidentiality
+- "Any exam questions I encounter during this project, I will not share with anyone other than my group members"
+
+Exam Creation Tools
+- Lecturers use overleaf to make and store exams
+- Many people use different things: some people use Word / others Overleaf, often use other systems on top of that (e.g ANS, or Zesje)
+
+Search Feature
+- Important: Exams contain images
+
+Tags
+- Tags for exams
+- Tags for specific courses (by course code), also tags for groups of courses (look at how course graphs are structured on prime applets)
+- Being able to add people to whole program (group of courses)
+
+Roles and Permissions
+- Different roles, (e.g Admin, Editor) with different permissions
+
+Log In System
+- TU Delft uses single sign off, NETID not a hard requirement
+- Interface for user management/validation is required
+- Security: (possible extra check, kick out people who are on student accounts - not hard req.)
+
+Storage of Exams
+- Ask Arash about where we should store the exams
+- Start locally, make sure to consider the fact that it will be stored on the cloud later
+
+Version Control
+- Multiple people will be using it at the same time
+- Encorporating blocking "error message" when 2 people are editing the same thing at once
+- (Extra Feature) Handling multiple people editing the document at the same time
+- Easier to handle with Overleaf (check again)
+
+Different Users/Roles
+- Lecturers / TA's / etc.
+
+Keyboard Shortcuts / Keybinds
+
+Statistics
+- Ability to import the performance of everyone for a specific question
+- One exam might be able to be used many times
+- Make overview page from Zesje nicer, a lot of freedom on our own statistics
+
+Making of Exam
+
+Builder
+- Pick and choose which questions from past exams to use / re-use and edit
+- When select question they should see the metric
+
+Storage
+- Storing all the questions, not only exams (e.g questionID)
+- Compare how different the question is to the previous exam, if different enough, different ID
+- Don’t upload to exam bank
+
+PDF Generation
+- Generate empty pdf with all the fields with empty space for Zesje to be able to add the student number field
+- Exams should be marked with a "Zesje" mark indicating whether it can be used by Zesje
+- Not much outside of that changes depending on the platform
+- Automatically generate answer form from the questions (depending on length or if multiple choice etc.)
+
+Languages
+- Could Have: Multi-language support
+- Ensure the same question in different languages are matched together (e.g Dutch to English) – answer boxes would be the same
+
+
+How to Sort
+- Topic
+- Performance
+- Difficulty (Average Grade)
+- Other
+- Include the max grade per question
+- Match the lecture to the exam – if next year the lecture order changes, tags won't correspond

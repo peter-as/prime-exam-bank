@@ -1,0 +1,69 @@
+#drafts-container {
+    margin-bottom: 90px!important;
+}
+
+#exams_list li {
+    padding: 0 !important;
+}
+
+#exams_list li a {
+    padding: 16px 8px 16px 8px;
+    color: white;
+    display: block;
+    transition: 0.2s;
+}
+
+#exams_list li a:hover {
+    background-color: #f3f3f3;
+    padding-left: 4px;
+}
+
+#questions_list li {
+    padding: 0 !important;
+}
+
+#questions_list li a {
+    padding: 16px 8px 16px 8px;
+    color: white;
+    display: block;
+    transition: 0.2s;
+}
+
+#questions_list li a:hover {
+    background-color: #f3f3f3;
+    padding-left: 4px;
+}
+
+#shared_list li {
+    padding: 0 !important;
+}
+
+#shared_list li a {
+    padding: 16px 8px 16px 8px;
+    color: white;
+    display: block;
+    transition: 0.2s;
+}
+
+#shared_list li a:hover {
+    background-color: #f3f3f3;
+    padding-left: 4px;
+}
+
+/* Fix text alignment with allowClear */
+.tags-badge {
+    display: flex !important;
+    align-items: center !important;
+}
+
+.tags-badge .badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    margin: 2px !important;
+    padding: 0.35em 0.65em !important;
+}
+
+.tags-badge .badge button {
+    padding: 0 4px !important;
+    margin-left: 4px !important;
+}

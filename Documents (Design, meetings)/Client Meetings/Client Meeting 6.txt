@@ -1,0 +1,108 @@
+﻿Client Meeting 6: 28-05
+(All “->” are the notes that happened during the meeting, the “-” are Melissa’s initial agenda)
+
+
+Progress:
+- Any feedback on the demo? And was ANS discussed during the evaluation? 
+        -> If we don’t document anything, they can’t grade it
+                -> + they want more reasoning behind decisions we make
+        -> Different to ANS, not helpful for reusing questions
+        -> Program of courses could differentiate from ANS
+-> When asked “How is Prime exam bank different form ANS”
+        -> Emphasise on how this is an exam archive
+        -> Focus on different use case
+
+
+                
+        -> Table with activities/tasks done every day - could be useful
+                -> Able talked about how “We have a graphics heavy application so we tested that part by hand” - However this was documented! This is the important part
+
+
+        -> Great Job, but need to talk about visibility/user management
+
+
+
+
+- Currently refining/refactoring and testing for this week, and writing manual on how to use the product
+        -> “StoryBook” can be used for visual testing 
+                -> “StoryBook” -> “Visual Tests” - Chromatic
+
+
+Future plans:
+- Next week: implement more features
+        -> No need to worry about bulk uploading much, as long as it grows                   with the years that will be good
+        -> Statistics
+                -> Some PTS lecturers might see it, and might expect more                            complicated stats
+                -> Clearly state that we simplify it
+        -> Admin Panel
+        -> Features that they want added
+                -> Adding images
+                -> Zesje is simple and versatile which is why people like it                           (e.g. you can even upload handwritten exams)
+                -> Simplified LaTeX is fine for now?
+                -> User management
+                        -> Make groups of people that can have access to exams                                   even if they might not edit it
+                        -> Might want to talk to Arash again
+                        -> Document!!
+
+
+- Discuss/redefine requirements? Any requirements that are less feasible now, given the time?
+- Deadline for finishing product: week 8
+
+
+-> Ensuring good testing
+-> Qualitative testing week 8
+-> User test without having it implemented
+
+
+
+
+- 18th June: change meeting date 
+        -> Moved to the 17th
+- Possible final presentation day: Wednesday 25th of June -> Yet to discuss with Coach
+        -> Wednesday 09:30-11:45
+
+
+Questions:
+- Do exams have many courses?
+        -> Has happened AES, ME used to have the same exams
+        -> Such a rare occurrence, not something to consider
+        -> Mention in the report that you’re not implementing it and how easy it would be to implement
+        -> Support with import/export
+- Do exams have separate tags?
+        -> Question tags should be visible when searching through exams
+        -> “Probability and statistics old style”
+        -> Don’t inherit all the tags from the course, you can select the ones you want
+        -> Tag Management
+                -> Conflicting tags either way: “Linear Algebra” “LA” “linear Algebra”
+                -> Should the admin decide this
+                -> Question Tag
+                        -> Subject, Type, Shape? (e.g. LA, Knowledge, Open)
+
+
+
+
+
+
+Other Notes:
+        -> Do we want to do the demo on 6th or 13th.
+        Let them know by 5th June at the LATEST
+        -> Wants us to add
+                -> Which courses exist
+                -> Who has access to those courses
+                -> Super admin can create new programs and courses
+                -> Courses can be in multiple programs (e.g. mechanical can be in prime and primech)
+                -> “Superadmin” “Program admin” “program editor” 
+   “Course admin” “Course editor”
+-> If not possible to develop, we can still create table (view email) and add that as a “If this were to be developed, this is how it would be done”
+        -> Cover page
+                -> But mainly custom LaTeX
+                -> Components like point table or bullets
+        -> Duplicate question -> name of owner displayed to differentiate related questions
+                -> Tab to change focus?
+-> Sorting options?
+-> Languages in Browser will not happen
+-> Import Exams most important could have if possible, user puts a separator between questions, not sure if we’ll get to that
+
+
+-> Important         
+-> Option to download LaTeX from exam

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Prime Exam Bank - Exams</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+
+    <!--Bootstrap-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"
+          integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
+    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-k6d4wzSIapyDyv1kpU366/PK5hCdSbCRGRCMv+eplOQJWyd1fbcAu9OCUj5zNLiq"
+            crossorigin="anonymous"></script>
+
+    <!--Font Awesome-->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <!--bootstrap5-tags-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap5-tags@1.7.13/tags-pure.min.css">
+
+    <!--Local-->
+    <link rel="stylesheet" href="/styles/common/search.css"/>
+    <link rel="stylesheet" href="/styles/exams/exams.css"/>
+    <script type="module" src="/js/exams/exams.js"></script>
+</head>
+
+<body>
+<div th:replace="~{fragments/header :: header}"></div>
+
+<div class="container pt-5" id="prime_main-container">
+    <div class="row align-items-center">
+        <div class="col-2 d-flex justify-content-center">
+            <!--        New Exam Button    -->
+            <div class="container">
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <button class="btn btn-primary" type="button" data-bs-toggle="modal" data-bs-target="#createModal">+ New Exam</button>
+
+                        <!-- Popup to create new Exam -->
+                        <div class="modal fade" id="createModal" tabindex="-1" aria-labelledby="createModalLabel" aria-hidden="true">
+                            <div class="modal-dialog modal-dialog-centered">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                        <h5 class="modal-title" id="createModalLabel">Create New Exam</h5>
+                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                    </div>
+                                    <div class="modal-body text-center">
+                                        <p>What's the title of the new exam?</p>
+                                        <div class="d-grid gap-2 col-6 mx-auto">
+                                            <form action="/drafts/create-exam" method="post">
+                                                <input name="examTitle" id="exam-title-field" type="text" class="form-control mb-2"
+                                                       placeholder="Fill in exam title..." required>
+                                                <button type="submit" class="btn btn-primary w-100">Create Exam</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-10">
+        <!--        Search Bars     -->
+            <div class="container">
+                <!-- Search Bar -->
+                <div class="search-box d-flex">
+                    <input name="search" id="prime_search-bar" type="text" class="search-input form-control" placeholder="Search exams...">
+                    <button id="prime_search-button" class="btn btn-primary px-4">Search</button>
+                </div>
+
+                <!-- Tags Bar -->
+                <div class="py-2" id="prime_tags-bar-container">
+                    <select class="form-select" id="prime_tags-bar" multiple>
+                        <option th:each="tag : ${tags}" th:value="${tag.name}" th:text="${tag.name}" th:attr="data-colour=${tag.colour}"></option>
+                    </select>
+                    <div class="invalid-feedback">Please select a valid tag.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-2">
+            <!-- Filters -->
+            <div class="container">
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="Filter by the creation date of the exam." data-bs-toggle="tooltip">Date</span>
+                        <label class="form-label">
+                            <input id="prime_filter-date-lower" type="date" class="search-input form-control" placeholder="Lower Range">
+                        </label>
+                        <label class="form-label">
+                            <input id="prime_filter-date-upper" type="date" class="search-input form-control" placeholder="Upper Range">
+                        </label>
+
+                    </div>
+                </div>
+                <hr />
+                <!-- Owner -->
+                <div class="row">
+                    <div class="vstack gap-2">
+                        <span class="fw-bold pb-2" data-bs-title="Filter by the owner of the exam." data-bs-toggle="tooltip">Owner</span>
+                        <select id="prime_owner-filter" class="form-select" aria-label="Default select example">
+                            <option></option>
+                            <option th:each="owner : ${owners}" th:value="${owner.name}" th:text="${owner.name}"></option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-10">
+            <div class="container">
+                <!-- Exam List -->
+                <ul class="list-group center pt-2" id="prime_list" th:if="${not #lists.isEmpty(exams)}">
+                    <li class="list-group-item" th:each="exam: ${exams}">
+                        <a class="d-block w-100 text-reset link-underline link-underline-opacity-0" th:href="@{'/exams/' + ${exam.examId}}">
+                            <div class="container">
+                                <div class="row justify-content-between">
+                                    <div class="col-9 px-2 text-truncate d-block" th:text="${exam.title}">
+                                        Exam Title
+                                    </div>
+                                    <div class="col text-end text-truncate d-block" th:text="${exam.owner.name}">
+                                        Firstname Lastname
+                                    </div>
+                                </div>
+                                <div class="row justify-content-between">
+                                    <!-- Tags -->
+                                    <div class="col-9 px-2">
+                                        <span class="badge rounded-pill text-bg-secondary prime_tags-div" th:each="tag : ${exam.tags}" th:style="'background-color: #' + ${tag.colour} + '!important;'" th:text="${tag.name}">Tag1</span>
+                                    </div>
+                                    <!-- Date -->
+                                    <div class="col text-end text-truncate d-block"
+                                         th:text="${#temporals.format(exam.creationDate, 'dd-MM-yyyy')}">
+                                        07/05/2025
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+                <p class="text-center" id="prime_no-exams" th:if="${#lists.isEmpty(exams)}">No exams found.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="cart-container" th:insert="~{fragments/questionCart :: questionCart}"></div>
+<div th:replace="~{fragments/footer :: footer}"></div>
+
+</body>
+</html>

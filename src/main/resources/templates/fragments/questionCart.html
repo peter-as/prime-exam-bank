@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title></title>
+</head>
+<body th:fragment="questionCart">
+    <script type="module" src="/js/questionCart/questionCart.js"> </script>
+    <div th:if="${questionCart != null}" data-context="questionCart" class="position-fixed bottom-0 end-0"
+         style="z-index: 1050; margin-bottom: 4rem; margin-right: 3rem"
+         th:attr="isExam=${currentExam != null}"
+         id = "question-cart-main">
+        <div class="card border-danger"  th:style="'width: 18rem; min-height: ' + (${questionCart.minimized} ? '0rem' : '16rem') + ';'" id="cart-border">
+            <div class="card-header bg-white text-danger fw-bold border-danger d-flex justify-content-between align-items-start">
+                <div>
+                    <i class="fa-solid fa-hourglass-half me-2"></i> Question cart
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary"
+                            aria-label="Minimize"
+                            id="minimize-cart-btn"
+                            th:text="${questionCart.minimized ? '+' : '-'}"
+                            th:attr="minimized=${questionCart.minimized}">
+                    </button>
+                    <button type="button" class="btn btn-sm btn-danger" aria-label="Close" id="close-cart-btn">
+                        &times;
+                    </button>
+                </div>
+            </div>
+            <div class="card-body text-dark" id="card-body"
+                 th:style="'display: ' + (${questionCart.minimized} ? 'none' : 'block')">
+                <p class="card-text mb-1" th:if="${currentExam == null}">
+                    <strong th:text="${questionCart.exam.title}">Exam Title</strong>
+                </p>
+                <a th:href="@{/exams/{id}(id=${questionCart.exam.examId})}" th:if="${currentExam == null}" class="btn btn-sm btn-danger mt-2 w-100">
+                    Go back to exam
+                </a>
+                <ul class="list-unstyled mb-2">
+                    <li th:if="${currentExam != null}" class="d-flex justify-content-between align-items-center mb-2">
+                        <button id="add-all-to-exam"
+                                class="add-all-to-exam btn btn-sm btn-success w-100 p-1">
+                            Add all
+                        </button>
+                    </li>
+                </ul>
+                <ul class="list-unstyled mb-0" style="overflow-y: auto; max-height: 10rem;">
+                    <li th:each="q : ${questionCart.questions}" class="d-flex justify-content-between align-items-center">
+                        <a th:href="@{'/questions/' + ${q.questionId}}"
+                           class="btn btn-outline-danger btn-sm text-start"
+                           style="max-width: 80%; flex-shrink: 1;"
+                           th:text="'Question #' + ${q.questionId}"></a>
+                        <div>
+                            <button
+                                    class="remove-from-cart btn btn-sm btn-danger ms-2 p-1"
+                                    th:id="'remove-from-cart-' + ${q.questionId}"
+                                    th:attr="data-question-id=${q.questionId}"
+                                    title="Remove Question"
+                                    style="line-height: 1;">
+                                <i class="fa-solid fa-minus fa-sm"></i>
+                            </button>
+
+                            <button
+                                    th:if="${currentExam != null}"
+                                    class="add-to-exam btn btn-sm btn-success ms-1 p-1"
+                                    th:id="'add-to-exam-' + ${q.questionId}"
+                                    th:attr="data-question-id=${q.questionId}"
+                                    title="Add Question to Exam"
+                                    style="line-height: 1;">
+                                <i class="fa-solid fa-plus fa-sm"></i>
+                            </button>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
